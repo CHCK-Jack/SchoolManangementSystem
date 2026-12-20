@@ -1,2 +1,4 @@
-# SchoolManangementSystem-
+# SchoolManangementSystem
+
 My first project
+

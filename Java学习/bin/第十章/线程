@@ -1,0 +1,36 @@
+Thread()
+
+class<ClassName>extends Thread{
+	public void run(){
+		...
+	}
+}
+
+FlowLayout()流布局
+FlowLayout(int align)
+FlowLayout（int align, int hgap, int vgap)
+align表示对齐方式，hgap行间距，vgap列间距
+
+BorderLayout()边界布局，上下左右中五个布局
+BorderLayout(int hgap, int vgap)
+
+GridLayout()网格布局
+
+CardLayout()卡片布局
+
+GridBagLayout()网格布局
+每个组件可以占一个或多个
+
+ActionEvent动作事件
+KeyEvent键盘事件
+MouseEvent鼠标事件
+
+事件出发语法：
+1.为组件对象注册一个或者多个事件监听器，其参数为一个对应的事件处理类的对象。
+btn.addActionListener(new BtnHandler());
+2.
+class BtnHandler implements ActionListener{
+	//单击按钮执行此方法
+	public void actionPerformed(ActionEvent e){
+	}
+}

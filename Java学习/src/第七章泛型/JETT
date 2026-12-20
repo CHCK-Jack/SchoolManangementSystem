@@ -1,0 +1,148 @@
+泛型类概述
+定义		在类的声明中使用了泛型的类，称为泛型类。
+功能		通过泛型可以完成一组类的操作对外开放相同的接口
+典型应用	最典型的就是各种集合，如List， Set和Map
+语法格式	class 类名<T> T表示传入参数的数据类型，在创建对象时指定，可为多个参数，中间可以使用逗号隔开。
+
+泛型接口
+定义泛型接口的语法格式如下： 	interface 接口名<T>	可为多个参数
+
+泛型方法
+成员方法中的返回类型不确定，传参的时候参数的类型不确定	可为多个参数
+[修饰符] <T> 返回类型      方法名(T)
+
+泛型的高级用法
+1.限制泛型可用类型
+Java还可以对泛型的类型参数进行限制，其语法格式如下：
+class 类名<T extends anyClass>
+extends 表示类型限制，参数类型必须实现或继承anyClass类
+anyClass 表示接口或者类
+2.类型通配符
+当类型不确定时，可以使用通配符，类型通配符一般使用“？”代替具体的类型实参；
+使用泛型类型通配符的语法格式如下:
+泛型类名称<? extend anyClass>
+泛型类不存在继承关系
+
+collection 接口不可直接使用
+List即列表，是一个有序，可重复的集合，允许包含null元素。他默认按元素的添加顺序设置元素的索引，用户可以通过索引访问List里的元素
+
+ArrayList类
+语法格式：Linked<E>objectName = new ArrayList<E>();
+
+LinkedList类实现了以链表的形式保存元素
+语法格式：Linked<E>objectName = new LinkedList<E>();
+
+Set 是一个无序且不重复的集合，允许包含一个null
+HashSet根据对象的哈希值存储对象，因此具有很好的存取和查找性能
+HashSet<E>objectName = new Hashset<E>();
+
+Map映射，是一种键-值对集合，且key不重复，value可以重复
+HashMap<K,V>objectname = new HashMap<K,V>();
+
+TreeMap特点：
+TreeMap类的使用方法与HashMap类相同
+TreeMap类可以对键对象进行排序
+由于TreeMap类实现的Map存储key-value时，需根据key排序，因此key不能为null
+
+List 集合
+定义：	有序，可重复的集合，有索引，可以通过下角标去操作元素	，	并且元素可以是null值
+常用方法：
+add(int index, E e)		指定位置插入
+get(int index)		根据索引获取元素
+set(int index, E e)	修改指定位置
+remove(int idex)	按照索引删除
+indexOf(Object 0)	找第一次出现的下标
+subList(from, to)	截取子列表
+使用场景：需要有序，可重复，按照索引快速查找的数据
+
+ArrayList(实现类)
+定义：基于动态数组实现的List
+特点：查询（随机访问），增删慢（要移动元素）	线程不安全		初始容量是10，自动宽容
+常用方法：继承List所有方法	无特有方法的
+使用场景：大量查询，少量增删，最常用的集合
+
+Linklist(实现类)
+定义：基于双向链表实现的List
+特点：查询慢(要遍历)		增删快(修改指针)	实现Queue Deque接口	可做队列和栈
+特有的常用方法：
+addFirst()	addLast()
+getFirst()	getLast()
+removeFirst()	removeLast()
+使用场景：频繁的头尾操作(增删)；队列（一头进另一头出，先进先出）栈（同一头进出，先进后出）	链表结构
+
+Set集合（接口）
+定义：无序， 不可重复的单值集合
+特点：无序，不可重复，无索引 最多一个null
+使用场景：需要去重的场景
+
+HashSet（实现类）
+定义：基于HashMap实现的set 哈希表储存
+特点，无序，不可重复。线程不安全，增删改查极快
+常用方法：
+add（）remove() isEmpty() size() contains()
+使用场景：最高性能，只需要去重，不关心顺序
+使用场景：最高性能，只需要去重，不关心顺序	身份证访客等记
+
+TreeSet(实现类)
+定义：基于TreeMap实现的set 可排序
+特点：自动排序	无重复	查询比HashSet慢一些
+特有方法：
+first（）	last（）
+pollfirst（） 	polllast（）
+headSet（） subSet（） tailSet()
+使用场景：去重+排序	学生成绩，抽奖号
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

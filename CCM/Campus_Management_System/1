@@ -1,0 +1,5 @@
+CREATE TABLE login(
+    username VARCHAR(20) PRIMARY KEY COMMENT'用户名不能重复',
+    type INT COMMENT'1表示学生。2表示老师，3表示管理员，4表示职工',
+    password VARCHAR(20) COMMENT'密码需要数字和大小写英文的结合'
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='登录信息表';

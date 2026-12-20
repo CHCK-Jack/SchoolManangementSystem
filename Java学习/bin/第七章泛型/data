@@ -1,0 +1,121 @@
+MySQL
+
+CREATE DATABASE IF NOT EXISTS 数据库名称;
+SHOW DATABASES;--显示所有数据库
+USE 数据库名称;
+DROP DATABASE IF EXISTS 数据库名称:
+
+
+
+CREATE TABLE 表明(
+	字段名1 数据类型 约束条件,
+	字段名2 数据类型 约束条件,
+	字段名3 数据类型 约束条件,
+	PRIMARY KEY(关键字段)
+);
+
+
+常用的约束：
+AUTO_INCREMENT PRIMARY KEY, ---自增主键
+NOT	NULL--不能为空
+PRIMARY KEY--主键
+AUTO_INCREMENT--自增
+DEFAULT--默认值
+UNIQUE--唯一
+
+常用的数据类型：
+整数：INT
+小数：DECIMAL(10,2)
+字符串：VARCHAR(长度) 、TEXT
+日期：DATE	DATETIME TIMESTAMP
+
+
+举例
+CREATE TABLE student(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	name VARCHAR(50) NOT NULL,
+	age INT,
+	gender CHAR(1),
+	phone VARCHAR(50) UNIQUE NOT NULL,
+	create_time DATETIME DEFAULT NOW()
+);
+
+
+表格操作:
+增
+INSERT INTO student(name,age,gender,phone) VALUES('WAJ',20,'男','180178837488');
+INSERT INTO student(name,age,gender,phone)
+	VALUES
+	('IOP',20,'男','177837465856'),
+	('AAJ',21,'男','180178097848'),
+	('WAK',22,'男','190178830948'),
+	('WOJ',23,'男','180178836668'),
+	('WTJ',24,'女','180178097558'),
+	('YAJ',25,'男','180178837998'),
+	('WLJ',26,'男','120178832348'),
+	('WAE',27,'男','180948430978');
+
+
+查(最复杂)
+select * from 表名; ---查找这张表格的所有信息
+select * from student;
+select * from 表名 WHERE 条件; --条件查询
+select * from student WHERE age=20;
+select * from student WHERE age=20	AND gender='男';
+select * from student WHERE name LIKE '%E%'; --模糊查询
+%的位置表示可以有东西，前面没有说明要以该字母开头
+select * from student WHERE phone LIKE '%180%'; --模糊查询
+select * from student WHERE ORDER BY AGE ASC; --排序查询
+ASC表示升序  DESC表示降序
+select * from student LIMIT 2;	--分页查询(只查询前两条数据)
+select * from student LIMIT 1,2;	--分页查询(从第2条数据开始查询两条数据)
+
+改	永远不要忘记加WHERE条件！！！
+--将id=1的学生年龄改成21
+UPDATA student SET age=21 WHERE id=1;
+UPDATA student SET age=22 , name='LKJ' WHERE id=1;
+
+删
+--按条件删除 删除id=5 的学生
+DELETE from student WHERE id=5;
+DELETE from student;	--删除所有数据
+TRUNCATE TABLE student; --删除所有数据	重置自增主键
+DROP TABLE student; --删除整张表格
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
